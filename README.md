@@ -355,8 +355,9 @@ Other things worth knowing about:
 - `MAX_CELLS` — cap on newly-inserted tiles per batch (largest-by-vsize
   kept) for performance on very busy mempools
 - `STALL_TIMEOUT_MS` — how long without a delta before forcing a resync
-- `COLOR_STOPS` — the color gradient control points (also drives the
-  legend bar's gradient directly, so they can never drift out of sync)
+- `FEE_LEVELS` / `FEE_COLORS` — the real site's fee-rate bands (sat/vB)
+  and the color for each one (if you change them, update the legend
+  gradient in `style.css` and its labels in `index.html` to match)
 
 ## Controls
 
@@ -388,9 +389,11 @@ Very likely real — Bitcoin transaction sizes vary by 100x+ (see above).
 Hover the tile to confirm its real vsize before assuming it's a bug.
 
 **Colors look mostly one color**
-Real quiet mempools can genuinely have a narrow fee-rate spread — this
-was checked against the real site's own behavior on the same node and
-confirmed to match, not a bug.
+Colors use the real site's fixed fee-rate bands and palette (green below
+1 sat/vB, through olive and orange, to magenta at 2000+), so a given fee
+rate always looks the same as on mempool.space. When fees are low, most
+of the block is genuinely green and olive — that's the real fee level,
+not a bug. Hover a tile to see its exact fee rate.
 
 ## License and credits
 
@@ -408,9 +411,11 @@ over a network, the AGPL requires you to offer them your source code.
 
 **Built on [The Mempool Open Source Project](https://github.com/mempool/mempool).**
 The block layout in `grid-layout.js` is a JavaScript port of
-`block-scene.ts` from the Mempool frontend, and
+`block-scene.ts` from the Mempool frontend, the fee-rate bands and
+colors in `config.js` (and the legend in `style.css`) come from its
+`app.constants.ts` and `block-overview-graph/utils.ts`, and
 `mempool-block.component.ts` is an unmodified upstream file kept purely
-as a reference (the app doesn't load it). Both are Copyright (c)
+as a reference (the app doesn't load it). All are Copyright (c)
 2019-2026 Mempool Holdings S.A. de C.V. and other contributors,
 licensed under the AGPL v3 -- which is why this project uses the same
 license. Thank you to the Mempool team for building it in the open.

@@ -265,14 +265,13 @@ canvas {
     width: 180px;
     height: 10px;
     border-radius: 5px;
-    /* Matches config.js COLOR_STOPS exactly (converted to 0-255 CSS rgb) */
+    /* config.js FEE_COLORS, one per fee band, evenly spaced (Mempool palette) */
     background: linear-gradient(to right,
-        rgb(26, 77, 140) 0%,
-        rgb(51, 107, 51) 28%,
-        rgb(115, 140, 41) 52%,
-        rgb(184, 158, 46) 72%,
-        rgb(217, 115, 38) 88%,
-        rgb(217, 51, 46) 100%
+        #007d3d, #557d00, #5d7d01, #637d02, #6d7d04, #757d05, #7d7d06, #867d08,
+        #8c7d09, #957d0b, #9b7d0c, #a67d0e, #aa7d0f, #b27d10, #bb7d11, #bf7d12,
+        #bf7815, #bf7319, #be6c1e, #be6820, #bd6125, #bd5c28, #bc552d, #bc4f30,
+        #bc4a34, #bb4339, #bb3d3c, #bb373f, #ba3243, #b92b48, #b9254b, #b8214d,
+        #b71d4f, #b61951, #b41453, #b30e55, #b10857, #b00259, #ae005b
     );
 }
 

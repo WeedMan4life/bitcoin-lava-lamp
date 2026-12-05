@@ -208,13 +208,10 @@ export function createCellField() {
         // Refresh color/metadata for every currently active transaction.
         const allActive = [...txMap.values()];
         if (allActive.length > 0) {
-            const rates = allActive.map(t => Math.log(t.rate + 1));
-            const minLog = Math.min(...rates);
-            const maxLog = Math.max(...rates);
             allActive.forEach(t => {
                 const cell = cells.get(t.txid);
                 if (!cell) return;
-                cell.color = feeToColor(t.rate, minLog, maxLog);
+                cell.color = feeToColor(t.rate);
                 cell.feerate = t.rate;
                 cell.vsize = t.vsize;
                 cell.fee = t.fee;

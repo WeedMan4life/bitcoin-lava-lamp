@@ -93,42 +93,39 @@ export const CONFIG = {
     BREATHE_SPEED: 0.0008
 };
 
-// Continuous color ramp, coldest (cheap) to hottest (expensive).
-export const COLOR_STOPS = [
-    { t: 0.00, rgb: [0.10, 0.30, 0.55] },   // blue
-    { t: 0.28, rgb: [0.20, 0.42, 0.20] },   // dark green
-    { t: 0.52, rgb: [0.45, 0.55, 0.16] },   // olive
-    { t: 0.72, rgb: [0.72, 0.62, 0.18] },   // gold
-    { t: 0.88, rgb: [0.85, 0.45, 0.15] },   // orange
-    { t: 1.00, rgb: [0.85, 0.20, 0.18] }    // red
-];
+// ---------------------------------------------------------------------
+// Fee-rate colors: the real site's fixed bands and palette, copied from
+// the Mempool frontend's app.constants.ts (feeLevels and
+// defaultMempoolFeeColors), and its band lookup from
+// block-overview-graph/utils.ts. A transaction's simple fee rate
+// (fee / vsize) picks the band it falls in; each band has one color, so
+// colors step rather than blend, and 2000+ sat/vB uses the last color.
+//
+// Original work: The Mempool Open Source Project
+// Copyright (c) 2019-2026 Mempool Holdings S.A. de C.V. and other
+// contributors. Used here under the GNU Affero General Public License v3.
+// (style.css's #legendBar lists the same colors -- keep them in sync.)
+// ---------------------------------------------------------------------
+export const FEE_LEVELS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 50, 60, 70, 80, 90, 100, 125, 150, 175, 200,
+    250, 300, 350, 400, 500, 600, 700, 800, 900, 1000, 1200, 1400, 1600, 1800, 2000];
 
-export function feeToColor(feerate, minLog, maxLog) {
-    const logF = Math.log(feerate + 1);
-    const span = Math.max(0.0001, maxLog - minLog);
-    const t = clamp01((logF - minLog) / span);
+export const FEE_COLORS = [
+    "007d3d", "557d00", "5d7d01", "637d02", "6d7d04", "757d05", "7d7d06", "867d08",
+    "8c7d09", "957d0b", "9b7d0c", "a67d0e", "aa7d0f", "b27d10", "bb7d11", "bf7d12",
+    "bf7815", "bf7319", "be6c1e", "be6820", "bd6125", "bd5c28", "bc552d", "bc4f30",
+    "bc4a34", "bb4339", "bb3d3c", "bb373f", "ba3243", "b92b48", "b9254b", "b8214d",
+    "b71d4f", "b61951", "b41453", "b30e55", "b10857", "b00259", "ae005b"
+].map(hex => [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255));
 
-    for (let i = 0; i < COLOR_STOPS.length - 1; i++) {
-        const a = COLOR_STOPS[i];
-        const b = COLOR_STOPS[i + 1];
-        if (t >= a.t && t <= b.t) {
-            const localT = (t - a.t) / (b.t - a.t || 1);
-            return [
-                lerp(a.rgb[0], b.rgb[0], localT),
-                lerp(a.rgb[1], b.rgb[1], localT),
-                lerp(a.rgb[2], b.rgb[2], localT)
-            ];
-        }
-    }
-    return COLOR_STOPS[COLOR_STOPS.length - 1].rgb;
+export function feeToColor(feerate) {
+    const level = FEE_LEVELS.findIndex(lvl => Math.max(0, feerate) < lvl) - 1;
+    return FEE_COLORS[level] || FEE_COLORS[FEE_COLORS.length - 1];
 }
 
 export function rgbToCss([r, g, b], alpha = 1) {
     return `rgba(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}, ${alpha})`;
 }
 
-function lerp(a, b, t) { return a + (b - a) * t; }
-function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 
 // ---------------------------------------------------------------------
 // Data source: "node" (the user's own self-hosted instance) or
