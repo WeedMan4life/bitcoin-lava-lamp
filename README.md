@@ -6,7 +6,7 @@ transaction, sized by vsize and colored by fee rate, laid out with the
 same grid bin-packing algorithm as the real Mempool site. New
 transactions insert into existing free space (Tetris-drop, grow, or
 fade in — your choice); confirmed/evicted transactions free their
-space for reuse. Currently at **v1.1.0** — the version number is shown
+space for reuse. Currently at **v1.2.0** — the version number is shown
 next to the title in the overlay, so you can always confirm which
 build you're actually looking at before troubleshooting anything
 (browser caching has been the cause of several false alarms in this
