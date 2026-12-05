@@ -1,4 +1,4 @@
-export const APP_VERSION = "v1.2.0";
+export const APP_VERSION = "v1.3.0";
 
 export const CONFIG = {
 
@@ -94,32 +94,32 @@ export const CONFIG = {
 };
 
 // ---------------------------------------------------------------------
-// Fee-rate colors: the real site's fixed bands and palette, copied from
-// the Mempool frontend's app.constants.ts (feeLevels and
-// defaultMempoolFeeColors), and its band lookup from
-// block-overview-graph/utils.ts. A transaction's simple fee rate
-// (fee / vsize) picks the band it falls in; each band has one color, so
-// colors step rather than blend, and 2000+ sat/vB uses the last color.
-//
-// Original work: The Mempool Open Source Project
-// Copyright (c) 2019-2026 Mempool Holdings S.A. de C.V. and other
-// contributors. Used here under the GNU Affero General Public License v3.
-// (style.css's #legendBar lists the same colors -- keep them in sync.)
+// Fee-rate colors: a fixed log10 scale from 0.1 to 100+ sat/vB. A
+// transaction's simple fee rate (fee / vsize) blends smoothly between the
+// stops below in log10(fee rate) space. Anything under 0.1 (including 0)
+// uses the first stop, and 100+ uses the last.
+// (style.css's #legendBar lists the same stops -- keep them in sync.)
 // ---------------------------------------------------------------------
-export const FEE_LEVELS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 30, 40, 50, 60, 70, 80, 90, 100, 125, 150, 175, 200,
-    250, 300, 350, 400, 500, 600, 700, 800, 900, 1000, 1200, 1400, 1600, 1800, 2000];
-
-export const FEE_COLORS = [
-    "007d3d", "557d00", "5d7d01", "637d02", "6d7d04", "757d05", "7d7d06", "867d08",
-    "8c7d09", "957d0b", "9b7d0c", "a67d0e", "aa7d0f", "b27d10", "bb7d11", "bf7d12",
-    "bf7815", "bf7319", "be6c1e", "be6820", "bd6125", "bd5c28", "bc552d", "bc4f30",
-    "bc4a34", "bb4339", "bb3d3c", "bb373f", "ba3243", "b92b48", "b9254b", "b8214d",
-    "b71d4f", "b61951", "b41453", "b30e55", "b10857", "b00259", "ae005b"
-].map(hex => [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255));
+export const FEE_STOPS = [
+    [0.1, "14286e"],  // navy
+    [0.5, "2b6cb0"],  // original blue
+    [1,   "28a0d2"],  // sky blue
+    [2,   "2faa82"],  // teal
+    [4,   "68d391"],  // green
+    [8,   "f6e05e"],  // yellow
+    [16,  "ed8936"],  // orange
+    [40,  "e53e3e"],  // red
+    [100, "c828a0"]   // magenta
+].map(([rate, hex]) => [Math.log10(rate), [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)]);
 
 export function feeToColor(feerate) {
-    const level = FEE_LEVELS.findIndex(lvl => Math.max(0, feerate) < lvl) - 1;
-    return FEE_COLORS[level] || FEE_COLORS[FEE_COLORS.length - 1];
+    const x = Math.log10(Math.min(100, Math.max(0.1, feerate || 0)));
+    let i = 1;
+    while (i < FEE_STOPS.length - 1 && x > FEE_STOPS[i][0]) i++;
+    const [x0, c0] = FEE_STOPS[i - 1];
+    const [x1, c1] = FEE_STOPS[i];
+    const t = (x - x0) / (x1 - x0);
+    return c0.map((v, k) => v + t * (c1[k] - v));
 }
 
 export function rgbToCss([r, g, b], alpha = 1) {

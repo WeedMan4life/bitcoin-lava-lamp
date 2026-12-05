@@ -6,7 +6,7 @@ transaction, sized by vsize and colored by fee rate, laid out with the
 same grid bin-packing algorithm as the real Mempool site. New
 transactions insert into existing free space (Tetris-drop, grow, or
 fade in — your choice); confirmed/evicted transactions free their
-space for reuse. Currently at **v1.2.0** — the version number is shown
+space for reuse. Currently at **v1.3.0** — the version number is shown
 next to the title in the overlay, so you can always confirm which
 build you're actually looking at before troubleshooting anything
 (browser caching has been the cause of several false alarms in this
@@ -355,9 +355,9 @@ Other things worth knowing about:
 - `MAX_CELLS` — cap on newly-inserted tiles per batch (largest-by-vsize
   kept) for performance on very busy mempools
 - `STALL_TIMEOUT_MS` — how long without a delta before forcing a resync
-- `FEE_LEVELS` / `FEE_COLORS` — the real site's fee-rate bands (sat/vB)
-  and the color for each one (if you change them, update the legend
-  gradient in `style.css` and its labels in `index.html` to match)
+- `FEE_STOPS` — the fee-rate color stops (sat/vB, 0.1 to 100+, blended
+  on a log10 scale; if you change them, update the legend gradient in
+  `style.css` and its labels in `index.html` to match)
 
 ## Controls
 
@@ -389,11 +389,12 @@ Very likely real — Bitcoin transaction sizes vary by 100x+ (see above).
 Hover the tile to confirm its real vsize before assuming it's a bug.
 
 **Colors look mostly one color**
-Colors use the real site's fixed fee-rate bands and palette (green below
-1 sat/vB, through olive and orange, to magenta at 2000+), so a given fee
-rate always looks the same as on mempool.space. When fees are low, most
-of the block is genuinely green and olive — that's the real fee level,
-not a bug. Hover a tile to see its exact fee rate.
+Colors use a fixed log10 scale from 0.1 to 100+ sat/vB (navy at 0.1,
+through blue, teal, green, yellow, orange and red, to magenta at 100+),
+blending smoothly between stops, so a given fee rate always looks the
+same. The legend shows real values: 0.1, 1, 10, 100+ sat/vB. If most of
+the block is one color, the fees really are that close together — that's
+the real fee level, not a bug. Hover a tile to see its exact fee rate.
 
 ## License and credits
 
@@ -411,9 +412,7 @@ over a network, the AGPL requires you to offer them your source code.
 
 **Built on [The Mempool Open Source Project](https://github.com/mempool/mempool).**
 The block layout in `grid-layout.js` is a JavaScript port of
-`block-scene.ts` from the Mempool frontend, the fee-rate bands and
-colors in `config.js` (and the legend in `style.css`) come from its
-`app.constants.ts` and `block-overview-graph/utils.ts`, and
+`block-scene.ts` from the Mempool frontend, and
 `mempool-block.component.ts` is an unmodified upstream file kept purely
 as a reference (the app doesn't load it). All are Copyright (c)
 2019-2026 Mempool Holdings S.A. de C.V. and other contributors,
