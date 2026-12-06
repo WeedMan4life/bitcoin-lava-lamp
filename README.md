@@ -12,6 +12,17 @@ build you're actually looking at before troubleshooting anything
 (browser caching has been the cause of several false alarms in this
 project's history).
 
+![The lamp running full screen on a busy mempool, with the big block number in the corner](docs/screenshots/busy-mempool.jpg)
+
+| | |
+|---|---|
+| ![Stats overlay showing block height, mempool size, median fee and hashrate](docs/screenshots/overlay.jpg) | ![Settings panel with data source, node address, animation and reflow options](docs/screenshots/settings.jpg) |
+| Stats overlay (press `o` to hide) | Settings panel (gear icon) |
+| ![A quieter mempool with the overlay hidden](docs/screenshots/quiet-mempool.jpg) | ![Big block number turned on](docs/screenshots/big-block-number.jpg) |
+| Overlay hidden | Big block number |
+| ![Settings panel open with the big block number turned on](docs/screenshots/settings-big-block-number.jpg) | |
+| Settings with big block number on | |
+
 ## Quick start
 
 Three ways to run it, easiest first:
