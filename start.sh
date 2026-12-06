@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bitcoin Wallpaper - one-command launcher for a Raspberry Pi (or any
+# Bitcoin Lava Lamp - one-command launcher for a Raspberry Pi (or any
 # Linux box) driving a small dedicated screen.
 #
 # Starts a local web server for this folder in the background, then

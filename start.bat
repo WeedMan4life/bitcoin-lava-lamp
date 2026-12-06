@@ -1,5 +1,5 @@
 @echo off
-REM Bitcoin Wallpaper - one-click launcher
+REM Bitcoin Lava Lamp - one-click launcher
 REM Starts a local web server for this folder, then opens Chrome in
 REM fullscreen kiosk mode pointed at it. Double-click this file to run.
 

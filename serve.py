@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Bitcoin Wallpaper - threaded static file server.
+Bitcoin Lava Lamp - threaded static file server.
 
 Python's built-in `python -m http.server` handles one request at a
 time. That's normally fine, but if two browser instances request the
@@ -110,7 +110,7 @@ def main():
         httpd = ThreadingHTTPServer((host, port), handler)
     except OSError:
         # Almost always: it's already running (e.g. double-clicked twice).
-        say(f"Port {port} is already in use -- Bitcoin Wallpaper is "
+        say(f"Port {port} is already in use -- Bitcoin Lava Lamp is "
               f"probably already running.")
         if open_browser:
             say(f"Opening {url} ...")
@@ -120,12 +120,12 @@ def main():
 
     with httpd:
         if FROZEN:
-            say("Bitcoin Wallpaper is running.")
+            say("Bitcoin Lava Lamp is running.")
             say()
             say(f"    {url}")
             say()
             say("Keep this window open (minimise it if you like).")
-            say("Close it to stop Bitcoin Wallpaper.")
+            say("Close it to stop Bitcoin Lava Lamp.")
         else:
             say(f"Serving HTTP on {host} port {port} (threaded) ...")
         if open_browser:

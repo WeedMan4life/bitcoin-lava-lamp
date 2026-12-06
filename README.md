@@ -1,4 +1,4 @@
-# Bitcoin Wallpaper
+# Bitcoin Lava Lamp
 
 A live visualization of your own mempool's "next block" via your
 self-hosted Mempool instance on StartOS — one square per real
@@ -6,7 +6,7 @@ transaction, sized by vsize and colored by fee rate, laid out with the
 same grid bin-packing algorithm as the real Mempool site. New
 transactions insert into existing free space (Tetris-drop, grow, or
 fade in — your choice); confirmed/evicted transactions free their
-space for reuse. Currently at **v1.3.0** — the version number is shown
+space for reuse. Currently at **v1.4.0** — the version number is shown
 next to the title in the overlay, so you can always confirm which
 build you're actually looking at before troubleshooting anything
 (browser caching has been the cause of several false alarms in this
@@ -239,7 +239,7 @@ your StartOS box itself, just reachable over the same network.
    ```ini
    [Desktop Entry]
    Type=Application
-   Name=Bitcoin Wallpaper
+   Name=Bitcoin Lava Lamp
    Exec=/full/path/to/bitcoin-lava-lamp/start.sh
    ```
    (use the actual full path, not `~`). Reboot to test.
@@ -398,7 +398,7 @@ the real fee level, not a bug. Hover a tile to see its exact fee rate.
 
 ## License and credits
 
-Bitcoin Wallpaper is free software, licensed under the **GNU Affero
+Bitcoin Lava Lamp is free software, licensed under the **GNU Affero
 General Public License v3.0 or later** (AGPL-3.0-or-later). The full
 text is in [`LICENSE`](LICENSE).
 

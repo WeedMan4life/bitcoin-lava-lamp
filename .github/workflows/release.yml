@@ -49,7 +49,7 @@ jobs:
               Start-Sleep -Seconds 1
               try {
                 $r = Invoke-WebRequest http://127.0.0.1:8080/ -UseBasicParsing
-                if ($r.StatusCode -eq 200 -and $r.Content -match "Bitcoin Wallpaper") { $ok = $true; break }
+                if ($r.StatusCode -eq 200 -and $r.Content -match "Bitcoin Lava Lamp") { $ok = $true; break }
               } catch { }
             }
             if (-not $ok) { throw "index.html was not served" }

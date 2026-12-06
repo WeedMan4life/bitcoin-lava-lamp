@@ -1,5 +1,5 @@
 @echo off
-REM Bitcoin Wallpaper - stops the background server started by start.bat.
+REM Bitcoin Lava Lamp - stops the background server started by start.bat.
 REM Exiting Chrome (Alt+F4) does NOT stop the server on its own -- run
 REM this afterward, or just leave the server running for next time.
 

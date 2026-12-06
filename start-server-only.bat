@@ -1,5 +1,5 @@
 @echo off
-REM Bitcoin Wallpaper - server-only launcher, for use as a desktop
+REM Bitcoin Lava Lamp - server-only launcher, for use as a desktop
 REM wallpaper via Lively Wallpaper (rocksdanister.com/lively).
 REM
 REM Point Lively at "Website" -> http://localhost:8080 rather than

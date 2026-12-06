@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bitcoin Wallpaper - stops the background server started by start.sh.
+# Bitcoin Lava Lamp - stops the background server started by start.sh.
 
 RUN_DIR="${XDG_RUNTIME_DIR:-$HOME/.cache}/bitcoin-wallpaper"
 PID_FILE="$RUN_DIR/server.pid"
